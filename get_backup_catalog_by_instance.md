@@ -9,7 +9,7 @@ Returns the list of restorable backups in a structured way given the view select
 ### Syntax
 
 ```
-GET /api/backup_catalog/?sid={sid}&view=instance
+GET /api/backup/catalog/?sid={sid}&view=instance
 Host: <server host name>
 Accept: application/json
 AuthToken: <authentication token returned from authenticate>
