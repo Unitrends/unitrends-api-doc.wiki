@@ -1,26 +1,39 @@
-# /users {#Users}
+# (GET)/users
 
-Manage users in the environment
+Returns the list of users in the environment.  For detailed information about the fields returned, see [(GET)/users/{id}](get_users_id).
 
 ## Resource URL
 
 https://{applianceaddress}/api/users
 
+## Request
+
+### Syntax
+
+```
+GET api/users
+Host: <server host name>
+Accept: application/json
+AuthToken: <authentication token returned from authenticate>
+```
+
+### Parameters
+
+Name | Description | Required
+--- | --- | ---
+&sid={sid}| The system ID for the system for which we want to get users | No
+
+
 ## Related Resources
 
-[/users/{id}](users_id)
+[(GET)/users/{id}](get_users_id)
 
-## Methods
+[(POST)/users](post_users)
 
-The following methods are supported for the /users resource:
-
-[(GET)/users](get_users)
-
-[(POST)/users](users_post)
 
 ## Response
 
-For list APIs the response type is:
+For GET /users API the response type is:
 
 ```
 [
@@ -30,6 +43,7 @@ For list APIs the response type is:
             "name": "root",
             "superuser": true,
             "vault_user": false,
+            "portal_user": false,
             "customers": [],
             "locations": [],
             "systems": []
@@ -47,6 +61,13 @@ For list APIs the response type is:
             ],
             "locations": [],
             "systems": [],
-            "administrator": false
-        },
+            "administrator": false,
+            "user_role": {
+                "level": 3,
+                "name": "restore_operator",
+                "recover_options": "no_download;suffix:*.doc, *.html",
+                "scope": "1_121_1_331,1_121_5_332,1_121_5_333"
+            }
+        }
+]
 ```

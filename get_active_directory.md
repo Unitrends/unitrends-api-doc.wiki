@@ -35,6 +35,7 @@ AD_Manage | The group in the AD for Unitrends manager users | string | always
 AD_Monitor | The group in the AD for Unitrends monitor users | string | always
 AD_ServerName | The name or IP of the AD server | string | always
 AD_DomainName | The domain name of the AD server | string | always
+AD_IP | IP Address of the AD server if in /etc/hosts | string | if in /etc/hosts
 
 
 ### Examples
@@ -42,7 +43,7 @@ AD_DomainName | The domain name of the AD server | string | always
 #### Sample Request
 
 ```
-GET /api/summary/active-directory/?sid=1
+GET /api/active-directory/?sid=1
 Host: <server host name>
 Accept: application/json
 AuthToken: 8a00sjerhterqerjlqkjlk443l4j56869h4f_)(fjdkasHHHHHkdal324

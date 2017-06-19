@@ -38,6 +38,7 @@ ad_user | user is logged in using Active Directory| boolean | always
 superuser| user is a superuser| boolean | always
 administrator | user is administrator | boolean | always
 target | a replication target user | boolean | always
+timeout | number of seconds the auth token is valid | int | always
 
 ## Examples
 

@@ -58,6 +58,7 @@ capabilities | array of host capabilities | array (object) | if available
 
 Index | Value | Type | Returned
 --- | --- | --- | ---
+parent_id | UUID of the vCenter to which ESX belongs | string | always
 datastores | array of datastore information | array of arrays | always
 - | name | datastore name | string
 - | mb_size | datastore size | long

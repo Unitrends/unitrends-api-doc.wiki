@@ -21,8 +21,9 @@ Valid filters for the audit history include:
 
 Filter name | Description | Example
 ----- | ---- | -----
-&start_date={date} | return audit log entries since {date} | /audits/start_date="09/14/2014"
+&start_date={date} | return audit log entries since {date} | /audits/?start_date="09/14/2014"
 &end_date={date} | return audit log entries through date {date} | /audits/?start_date="11/22/2014"&end_date="11/27/2014"
+&include_logins | return login notifications | /audits/?include_logins
 
 
 ## Response

@@ -77,10 +77,12 @@ capabilities | array of host capabilities | array (object) | if available
 
 Index | Value | Type | Returned
 --- | --- | --- | ---
+parent_id | UUID of the vCenter to which ESX belongs | string | always
 datastores | array of datastore information | array of arrays | always
 - | name | datastore name | string
 - | mb_size | datastore size | long
 - | mb_free | free space on datastore | long
+- | datastore_identifier | datastore's MoRef (identifier) | string
 capabilities | array of host capabilities | array (object) | always
 - | supports_wir | supports Windows IR | boolean
 - | supports_efi | supports EFI BIOS | boolean
@@ -124,6 +126,8 @@ database | Database name | string | always
 system_db | Whether the database is a system database or not | boolean | always
 target_path | Whether target path can be specified or not | boolean | only when the backup is a replicated differential or transaction log backup
 instances | array of information about instances on the server | always
+pit_start_time | earliest available time for point in time restore | long | only if SQL transaction log
+pit_end_time | latest available time for point in time restore | long | only if SQL transaction log
 
 instances array contains:
 

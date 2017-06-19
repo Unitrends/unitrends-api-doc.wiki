@@ -39,7 +39,7 @@ enabled | flag to indicate if traps will be sent to this location or not | int |
 ### Sample Request
 
 ```
-GET /api/mail-config/?sid=1
+GET /api/traps/destinations/?sid=1
 Host: <server host name>
 Accept: application/json
 AuthToken: 8a00sjerhterqerjlqkjlk443l4j56869h4f_)(fjdkasHHHHHkdal324

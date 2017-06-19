@@ -41,7 +41,8 @@ audit_verify | the user wishes to send audit verification mails | 0 or 1 | optio
 ### Sample Request
 
 ```
-POST /api/virtual_clients/?sid=2
+PUT /api/virtual_clients/3/?sid=2
+PUT /api/virtual_clients/3.wir/?sid=2
 Host: <server host name>
 Accept: application/json
 AuthToken: 8a00sjerhterqerjlqkjlk443l4j56869h4f_)(fjdkasHHHHHkdal324

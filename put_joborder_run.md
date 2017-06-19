@@ -1,4 +1,4 @@
-# (PUT)/joborder/run/{id}
+# (PUT)/joborders/run/{id}
 
 ## Description
 
@@ -9,7 +9,7 @@ For joborders with schedules, run it now.  Replication jobs have no schedule so 
 ### Syntax
 
 ```
-PUT /api/joborder/run/{id}/?sid={sid}
+PUT /api/joborders/run/{id}/?sid={sid}
 Host: <server host name>
 Accept: application/json
 AuthToken: <authentication token returned from authenticate>
@@ -32,7 +32,7 @@ At least one joborder id must be specified.  If the user wishes to run multiple 
 #### Sample Request
 
 ```
-PUT /api/joborder/run/14/?sid=2
+PUT /api/joborders/run/14/?sid=2
 Host: <server host name>
 Accept: application/json
 AuthToken: 8a00sjerhterqerjlqkjlk443l4j56869h4f_)(fjdkasHHHHHkdal324

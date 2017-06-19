@@ -1,4 +1,4 @@
-# (GET)/archive/media/sets
+# (GET)/archive/media/sets/{media}
 
 ## Description
 
@@ -17,9 +17,9 @@ AuthToken: <authentication token returned from authenticate>
 
 ### Parameters
 
-/sid={sid} - id of the system on which we want to return the media sets.
+media - media name
 
-&slots={comma-separated slot list} - if a changer, a list of all slots to check, or "all", or "none".
+/sid={sid} - id of the system on which we want to return the media
 
 ### Response
 
@@ -41,7 +41,7 @@ needs_import | true if the user needs to import the set into the archive catalog
 #### Sample Request
 
 ```
-GET /api/archive/media/sets/?sid=1
+GET /api/archive/media/sets/{media}/?sid=1
 Host: <server host name>
 Accept: application/json
 AuthToken: 8a00sjerhterqerjlqkjlk443l4j56869h4f_)(fjdkasHHHHHkdal324

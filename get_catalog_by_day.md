@@ -26,6 +26,7 @@ Name | Description | Type | Required
 &cid={cid} | The client for which we want to get backups | long | No
 &start_date={date} | The start date for which we want to get backups | date string | No
 &end_date={date} | The end date for which we want to get backups | date string | No
+&b,&a,&r | Limit the results to only include backups (the default), archives, or replicated backups | string | No
 
 
 ## Response
@@ -42,6 +43,8 @@ database_name | Name of database or VM or virtual machine for vm types | string 
 system_name | Name of system on which this instance is associated | string | always
 system_id | id of system to which this instance is associated | long | always
 app_name | name of application | string | always
+app_type | type of application | string | always
+vmware_template | whether its a VMware template; '1' if true, "" if false or not applicable | string | always
 backups | array of backup info | array | always
 
 The backup array consists of:
@@ -56,17 +59,18 @@ volumes | volumes included in backup | array | always, empty if not present
 replicated | the backup is replicated or not | boolean | always
 status | backup status as a nicely-formatted string of "Success", "Warning", "Failure" | string | always
 legal_hold | the back up is legally held or not | boolean | always
+hold | number of days remaning in hold | string | always, may be empty(in case of hold forever or if legal_hold is false)
 storage | the name of the storage on which the backup is located, e.g., "Internal", "Default" | string | always
 id | Archive id | long | always
 set_id | archive set id | long | always
 success | whether or not the archive was successful | boolean | always
-is_imported | whether or not the archive is imported to this appliance | boolean | always
+imported_from_archive | whether or not the archive is imported to this appliance | boolean | always
 elapsed | elapsed time, formatted as a string | string | always
 client_id | id of client | long | if set
 instance_id | id of instance | long | if set
 os_type | OS type | string | if set
 app_id | application ID | long | if set
-app_name | application name | string | if set
+app_type | application type | string | always
 instance_description | description of instance | string | if set
 client_name | name of client | string | always
 orig_backup_id | original Backup ID | long | always
@@ -78,8 +82,11 @@ compressed | whether or not the archived backup is compressed | boolean | always
 encrypted | whether or not the archived backup is encrypted | boolean | always
 deduplicated | whether or not the archived backup is deduplicated | boolean | always
 fastseed | whether or not the archived backup was seeded to a target | boolean | always
-vmware_template | whether or not the archived backup is of a VMware template | boolean | always
+vmware_template | whether or not the backup is of a VMware template | boolean | always
 error_string | error message if the archive operation failed | string | always, "" if successful
+certified | certification status of backup | long | always
+local_system_id | system ID of local system | long | always
+remote | whether this a remote replicated backup on the target | boolean | if replicated backup on target
 
 Disks and Volumes return an array of information as follows:
 
@@ -119,6 +126,7 @@ AuthToken: 8a00sjerhterqerjlqkjlk443l4j56869h4f_)(fjdkasHHHHHkdal324
                     "instance_name": "localhost.immed-sbs.local|IsTheTopSpinning_1MB",
                     "system_id": "1",
                     "system_name": "Sonja204",
+                    "vmware_template": "",
                     "backups": [
                         {
                             "id": 3336,
@@ -168,6 +176,7 @@ AuthToken: 8a00sjerhterqerjlqkjlk443l4j56869h4f_)(fjdkasHHHHHkdal324
                     "instance_name": "Small_Meaningless_VM|FE42E6C2-53DC-4E52-A755-36FD8DDDD456",
                     "system_id": "1",
                     "system_name": "Sonja204",
+                    "vmware_template": "",
                     "backups": [
                         {
                             "id": 3337,
@@ -197,6 +206,7 @@ AuthToken: 8a00sjerhterqerjlqkjlk443l4j56869h4f_)(fjdkasHHHHHkdal324
                     "instance_name": "localhost.immed-sbs.local|sd",
                     "system_id": "1",
                     "system_name": "Sonja204",
+                    "vmware_template": "",
                     "backups": [
                         {
                             "success": true,

@@ -42,7 +42,8 @@ The information about virtual client instant recovery sessions includes:
 
 Index | Value | Type | Returned
 --- | --- | --- | ---
-virtual_id | virtual id for the session | long | always
+virtual_id | virtual id for the session appended with '.wir', '.hv_ir' or '.vm_ir' | string | always
+id | virtual id | int | always
 type | type of session, either "wir", "hv_ir", or "vm_ir" | string | always
 hypervisor_type | type of hypervisor, "VMware Host" or "Hyper-V Host"  | string | if WIR
 vm_name | name of VM | string | always
@@ -57,6 +58,7 @@ port | VNC port used by a virtual client hosted on the appliance | if exists in 
 valid | whether auto-restores are allowed | boolean | in case of WIR
 live_time | time when VM was first put in live mode | string | if WIR and if VM was in live mode
 ip_address | IP Address for a VFC hosted on a hypervisor | string | if exists in case of WIR
+vm_guid | GUID of the VM | string | if exists in case of WIR
 grandclient | whether the "real" client is grandclient | boolean | if WIR
 system_id | source system ID when "real" client is grandclient | long | if "grandclient" is true in case of WIR
 system_name | source system name when "real" client is grandclient | string | if "grandclient" is true in case of WIR
@@ -64,6 +66,8 @@ status | status of the VM | string | always (1)
 created | date created, formatted as a string | string | always (1)
 duration | time this VM has existed, formatted as a string | string | always (1)
 comment | additional details for IR sessions | string | if vm_ir or hv_ir
+moref | Moref ID of the VM | int | if vm_ir
+GUID | GUID of the Hyper-V VM | string | if hv_ir
 
 (1) - these fields are not supported in Release 1.
 
@@ -95,33 +99,34 @@ AuthToken: 8a00sjerhterqerjlqkjlk443l4j56869h4f_)(fjdkasHHHHHkdal324
          {
             "system_id": 2,
             "system_name": "UEB-CentOS6-lmc",
-            "vm_ir": {
-                "data": [
-                    {
-                        "created": "10/31/2014 01:08:43PM",
-                        "duration": "24d 19h 43m",
-                        "mode": "Audit",
-                        "server_name": "vCenter-lmc",
-                        "status": "error",
-                        "type": "vm_ir",
-                        "virtual_id": 34,
-                        "vm_name": "BoltVTA"
-                    }
-                ]
-            },
-            "wir": {
-                "data": [
-                    {
-                        "mode": "audit",
-                        "server_name": "vCenter-lmc",
-                        "hypervisor_type": "VMware Host",
-                        "type": "wir",
-                        "virtual_id": 34,
-                        "vm_name": "BoltVTA",
-                        "grandclient": false
-                    }
-                ]
-            }
+            "vm_ir": [
+                 {
+                     "created": "10/31/2014 01:08:43PM",
+                     "duration": "24d 19h 43m",
+                     "mode": "Audit",
+                     "server_name": "vCenter-lmc",
+                     "status": "error",
+                     "type": "vm_ir",
+                     "virtual_id": "34.vm_ir",
+                     "id": 34,
+                     "moref": 284,
+                     "vm_name": "BoltVTA"
+                 }
+            ]
+            "wir": [
+                 {
+                     "mode": "audit",
+                     "server_name": "vCenter-lmc",
+                     "hypervisor_type": "VMware Host",
+                     "type": "wir",
+                     "virtual_id": "34.wir",
+                     "id": 34,
+                     "vm_name": "BoltVTA",
+                     "ip_addr": "192.168.10.56",
+                     "vm_guid": "422ae741-9e05-57ab-0aa6-b06a54bdf513",
+                     "grandclient": false
+                  }
+             ]
         }
     ],
     "timestamp": 1416919956

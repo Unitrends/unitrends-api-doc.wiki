@@ -79,3 +79,16 @@ The following methods are supported for the /replication resource.
 
 [(DELETE)/replication/queue](delete_replication_queue)
 
+[(POST)/replication/target-queue](post_replication_target_queue) *
+
+**The following API returns replication asset information:**
+
+[(GET)/replication/assets](get_replication_assets)
+
+**The following API manually adds a backup to the replication queue:**
+
+[(POST)/replication/add](post_replication_add)
+
+
+*** added in 9.1**
+

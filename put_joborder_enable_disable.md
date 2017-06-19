@@ -1,5 +1,5 @@
-# (PUT)/joborder/disable/{id}
-# (PUT)/joborder/enable/{id}
+# (PUT)/joborders/disable/{id}
+# (PUT)/joborders/enable/{id}
 
 ## Description
 
@@ -10,7 +10,7 @@ Enable/Disable the specified joborder by id.  For the replication joborder, disa
 ### Syntax
 
 ```
-PUT /api/joborder/disable/{id}/?sid={sid}
+PUT /api/joborders/disable/{id}/?sid={sid}
 Host: <server host name>
 Accept: application/json
 AuthToken: <authentication token returned from authenticate>
@@ -33,7 +33,7 @@ At least one joborder id must be specified.  If the user wishes to enable or dis
 #### Sample Request
 
 ```
-PUT /api/joborder/disable/2/?sid=1
+PUT /api/joborders/disable/2/?sid=1
 Host: <server host name>
 Accept: application/json
 AuthToken: 8a00sjerhterqerjlqkjlk443l4j56869h4f_)(fjdkasHHHHHkdal324

@@ -23,6 +23,7 @@ Name | Description | Type | Required
 --- | --- | --- | ---
 ?sid={sid} | The system ID for the system for which we want to get assets | long | No
 &grandclient | If true, return the assets created by replication (default: false) | boolean | No
+&use_role_scope | If true, limit the scope of assets for the user by their role_scope if defined (default: false) | boolean | No
 
 ## Response
 

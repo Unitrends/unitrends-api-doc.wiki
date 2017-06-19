@@ -19,7 +19,11 @@ AuthToken: <authentication token returned from authenticate>
 
 ### Parameters
 
-One virtual client ID must be specified
+One virtual client ID must be specified which might or might not be appended with '.wir'  
+
+Name | Description | Type | Required  
+--- | --- | --- | ---  
+powerOn | true to power on virtual client | boolean | optional; defaults to true  
 
 ## Response
 
@@ -35,6 +39,7 @@ None.
 
 ```
 PUT /api/virtual_clients/audit/start/12/?sid=1
+PUT /api/virtual_clients/audit/start/12.wir/?sid=1
 Host: <server host name>
 Accept: application/json
 AuthToken: 8a00sjerhterqerjlqkjlk443l4j56869h4f_)(fjdkasHHHHHkdal324

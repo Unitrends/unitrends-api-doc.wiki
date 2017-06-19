@@ -1,15 +1,17 @@
+# (GET)/backups
+# (GET)/backups/{type}
 # (GET)/backups/{id}
 
 ## Description
 
-Returns detailed information about one or more backups specified by id.  This API is very similar to [(GET)/backups](get_backups), except there are a few additional fields returned, such as a detailed log/output associated with the backup, or whether or not the backup is the last backup for a given instance.
+Returns detailed information about one or more backups specified by backup type.  
 
 ## Request
 
 ### Syntax
 
 ```
-GET /api/backups/{id}
+GET /api/backups/{type}
 Host: <server host name>
 Accept: application/json
 AuthToken: <authentication token returned from authenticate>
@@ -19,6 +21,8 @@ AuthToken: <authentication token returned from authenticate>
 
 Name | Description | Type | Required
 --- | --- | --- | ---
+type | The type of Asset that backups should be returned for | string | optional
+- | options for type are 'VMware' and 'Hyper-V'
 sid={sid} | the system on which this/these backup ids are located | int | optional
 &cid= | filter to a specific client | int | optional
 &iid= | filter to a specific instance | int | optional
@@ -35,7 +39,8 @@ id | Backup id | long | for types with backup id
 client_id | Client id associated with this backup (if no backup id, this value will be id of the DPU client). | long | always
 client_name | name of the client | string |always
 type | pretty-printed backup type | string | always
-start_date_time | formatted string of backup start date/time | string | always
+start_time | formatted string of backup start date/time | string | always
+complete_time | formatted string of backup complete date/time | string | if available
 duration | formatted string of backup duration | string | always
 complete | Backup is complete? | boolean | always
 status | Status of backup | string | always
@@ -87,6 +92,7 @@ purgeable | whether or not the backup is a candidate for purging | boolean | alw
 last | whether or not this is the last backup for a particular protected asset | boolean | always
 legalhold | whether backup is on hold | boolean | always
 gfs_rp_type | type of GFS recovery point | always, may be empty
+os | Name of client operating system | string | always
 
 
 
@@ -95,7 +101,7 @@ gfs_rp_type | type of GFS recovery point | always, may be empty
 ### Sample Request
 
 ```
-GET /api/backups/34/?sid=2
+GET /api/backups/VMware/?sid=2
 Host: <server host name>
 Accept: application/json
 AuthToken: 8a00sjerhterqerjlqkjlk443l4j56869h4f_)(fjdkasHHHHHkdal324
@@ -105,38 +111,5 @@ AuthToken: 8a00sjerhterqerjlqkjlk443l4j56869h4f_)(fjdkasHHHHHkdal324
 
 
 ```
-[
-  {
-    "status": {
-       "id": 220,
-       "type": "Differential",
-       "client_id" : 2,
-       "client_name": "win32",
-       "instance_id": 23,
-       "instance_name": "file-level",
-       "start_date_time": "10/14/2014  09:32 am",
-       "duration": "00:00:28",
-       "complete": true,
-       "status": "Success",
-       "size": 518
-       "files": 2462,
-       "encrypted": false,
-       "replication_status": "N/A",
-       "verified": true,
-       "verify_status": "Success",
-       "synthesized": false,
-       "synth_capable": true,
-       "disk_metadata": false,
-       "client_config": false,
-       "replicated": false,
-       "vm_ware_template": false,
-       "certified": false,
-       "purgeable": true,
-       "last": false,
-       "output": "<information from agent, system, outlining details of backup>",
-       "legalhold": false,
-       "gfs_rp_type": DAILY
-  }
-}
-]
+
 ```

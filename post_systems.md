@@ -22,6 +22,7 @@ AuthToken: <authentication token returned from authenticate>
 Name | Description | Type | Required
 --- | --- | --- | ---
 name | system name | string | always
+host | system hostname (probably the same as 'name') | string | always
 ip | ip address of the system | string | optional
 - | if provided, add/update the entry in the hosts file to associate the host with this ip address |
 - | if not provided, the host must be resolvable |
@@ -49,12 +50,13 @@ AuthToken: 8a00sjerhterqerjlqkjlk443l4j56869h4f_)(fjdkasHHHHHkdal324
 ```
 ```
 {
-   "name": "Rec-813",
-   "ip": "192.168.2.3",
-   "credentials": {
-       "username": "root",
-       "password": "world-vieW%"
-   }
+  "name": "AndrewXenUEB3-181-223",
+  "ip": "192.168.181.223",
+  "host": "AndrewXenUEB3-181-223",
+  "credentials": {
+    "username": "root",
+    "password": "unitrends1"
+  }
 }
 
 ```
@@ -62,19 +64,9 @@ AuthToken: 8a00sjerhterqerjlqkjlk443l4j56869h4f_)(fjdkasHHHHHkdal324
 ### Sample Response
 
 
-Successful creation of the new system, and its id is 3:
+Successful creation of the new system:
 
 HTTP Status: 201 (Created)
-
-Result Object:
-```
-{
-   "result": [
-       {
-           "id": 3
-       }
-   ]
-}
 
 ```
 

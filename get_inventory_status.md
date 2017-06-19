@@ -22,6 +22,8 @@ Optional filters include:
 Filter | Description | Example
 ---- | ---- | ----
 ?sid={sid} | return only the status of the current system | GET /inventory/status/?sid=1
+?grandclient={1 or 0} | return only copied assets (replicated grandclients) (1) or return only directly attached assets | GET /inventory/?grandclient=1
+- | default is 0 (directly attached clients) |
 
 
 ### Response
@@ -38,7 +40,7 @@ type_family | the "family" that the node type belongs to | int | always
 - | see [GET /inventory](get_inventory) for type_family type list | |
 type | node type | int | always
 - | see [GET /inventory](get_inventory) for type list | |
-last_backups | summary of each of the last {days} (default 7) days of backups | array | always, empty array if none
+last_backups | summary of each of the last {days} (default 7) days of backups | array | always if grandclient=0 (empty array if none), never is granclient=1
 last_backup_copies | summary of each of the last {days} days of backup copies | array | always, empty array if none
 
 The _last_backups_ array is a summary array, with one cell for each day, as follows:
@@ -57,13 +59,13 @@ The _last_backup_copies_ array is a summary array with one cell per day and each
 Index | Value | Type | Returned
 --- | --- | --- | ---
 day | which day of week, from 0 (Sunday) to 6 (Saturday) | int | always
-successes | array with the count of the number of backup copy successes for this day and the corresponding backup copy ids (archive ids have an a behind them) | array | always
+successes | array with the count of the number of backup copy successes for this day and the corresponding backup copy ids (archive ids have an a behind them) | array | always if grandclient=0 (may be empty), never is granclient=1
 failures | array with the count of the number of backup copy failures for this day and the corresponding backup copy
-incomplete | array with the count of the number of incomplete backup copies for this day and the corresponding backup copy ids | array | always ids (archive ids have an a behind them) | array | always
-backup_copy_targets | sub-array of target information for the day with the target name as the key | array | always, may be empty.
-- | successes - array with the count of the number of backup copy successes for this day and the corresponding backup copy ids | array | always
-- | failures - array with the count of the number of backup copy failures for this day and the corresponding backup copy ids | array | always
-- | incomplete - array with the count of the number of incomplete backup copy for this day and the corresponding backup copy ids | array | always
+incomplete | array with the count of the number of incomplete backup copies for this day and the corresponding backup copy ids | array | always 
+backup_copy_targets | sub-array of target information for the day with the target name as the key | array | always if grandclient=0 (may be empty), never is granclient=1
+- | successes - array with the count of the number of backup copy successes for this day and the corresponding backup copy ids | array | always if grandclient=0 (may be empty), never is granclient=1
+- | failures - array with the count of the number of backup copy failures for this day and the corresponding backup copy ids | array | always if grandclient=0 (may be empty), never is granclient=1
+- | incomplete - array with the count of the number of incomplete backup copy for this day and the corresponding backup copy ids | array | always if grandclient=0 (may be empty), never is granclient=1
 
 
 ### Examples

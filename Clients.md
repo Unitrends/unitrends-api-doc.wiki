@@ -34,4 +34,16 @@ The following methods are supported for the /clients resource:
 
 [(DELETE)/clients/{id}](delete_clients_id)
 
+[(GET)/clients/target-files/{id}](get_clients_target_files) *
+
+[(GET)/clients/target-list](get_clients_target_list) *
+
+[(GET)/clients/system](get_clients_system) *
+
+[(GET)/clients/target-system](get_clients_target_system) *
+
+
+
+*** added in 9.1**
+
 

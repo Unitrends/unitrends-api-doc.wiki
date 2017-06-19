@@ -4,6 +4,17 @@
 
 Returns all joborders in the environment or on the specified system
 
+Joborders that end in 'b' are backup jobs.  
+Enterprise joborders end in 'e'.  
+Archive joborders end in 'a'.  
+Replication joborders end in 'x'.  
+Restore joborders end in 'r'.  
+IR joborders end in 'i'.  
+FLR joborders end in 'f'.  
+Certification (RDR) joborders end in 'c'.
+
+A special type of joborder information if the type of *orphaned* is specified.  Because in prior releases, replication was determined only by a property of the application instance and not replication joborders, there can be instances on the system that are replicating but that are not included in a joborder.  A list of these instances, if they exist, is returned if the *orphaned* type is given.
+
 ## Request
 
 ### Syntax
@@ -31,6 +42,8 @@ Filter | Description | Example
 - | | GET /api/joborders/restore
 - | | GET /api/joborders/ir
 - | | GET /api/joborders/flr
+- | | GET /api/joborders/certification
+- | | GET /api/joborders/orphaned
 
 ## Response
 
@@ -47,16 +60,22 @@ name | joborder name | string | always
 type | joborder type | string | always
 - | one of backup, archive, replication | |
 - | restore, ir, flr - not in Release 1 |
+- | certification - first in release 9.1 |
 date_created | date created | datetime | always
-last_run | last time joborder ran or 'Never' if never | string | always (not returned for replication)
-next_run | next time joborder runs or 'Never' if never | string | always (not returned for replication)
+last_time | last time joborder ran or 'Never' if never | string | always (not returned for replication)
+next_time | next time joborder runs or 'Never' if never | string | always (not returned for replication)
 enabled | indicates if joborder is enabled (1) or not (0) | int | always (ignored for replication)
 status | indicates if joborder is currently running or not | string | always (not returned for replication)
 - | "Idle", "Running" |
-last_status | indicates status of the last run | string | always (not returned for replication)
-- | "Success", "Warning", "Failure" |
 calendar_str | an array of strings that describe the backup type(s) in the joborder | array of strings | always (empty if replication)
 is_nas | indicates if the job is for a NAS or not | boolean | if a "file-level" application
+certication_options | array of options for certication joborders | array | required for certification joborders, disallowed for other types of joborders
+- | power_on_timeout | long | required
+- | service_profile_id | long | optional
+- | post_custom_script | string | optional
+- | post_custom_script_arguments | string | optional
+copied_assets | true if the cold backup copy job is for copied assets | boolean | only if an "archive" job
+
 
 ## Examples
 
@@ -89,7 +108,6 @@ HTTP Status 200 (OK)
                 "last_run": "Sept 16, 2014, 8 p.m.",
                 "next_run": "Sept 17, 2014, 8 p.m.",
                 "status": "Idle",
-                "last_status": "Success",
                 "calendar_str": [
                         "Full: Sun,Mon,Wed,Fri at 8:00pm",
                         "Incr: Every 1 hour"
@@ -107,7 +125,6 @@ HTTP Status 200 (OK)
                 "last_run": "Sept 16, 2014, 9 p.m.",
                 "next_run": "Sept 17, 2014, 9 p.m.",
                 "status": "Running",
-                "last_status": "Failed",
                 "calendar_str": [
                         "Full: 2nd Sun,Mon,Wed,Fri at 9:00pm",
                         "Incr: Every 15 minutes"
@@ -138,10 +155,19 @@ HTTP Status 200 (OK)
                 "last_run": "Sept 16, 2014, 10 p.m.",
                 "next_run": "Sept 17, 2014, 10 p.m.",
                 "status": "idle",
-                "last_status": "Success",
                 "calendar_str": [
                         "Mon-Fri at 10:00pm"
                 ]
+        },
+        {
+                "certification_options": null,
+                "enabled": 1,
+                "id": "1c",
+                "name": "Certified Backup Job 1.98",
+                "sid": 1,
+                "status": "Normal",
+                "system_name": "source",
+                "type": "certification"
         }
     ],
     "timestamp": 1406458690

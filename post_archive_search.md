@@ -45,6 +45,7 @@ set_id | the archive set id from which the file came | long | always
 size | the file size in KB | long | always
 date | the file's last modified date | string | always
 media_serial | the media serial of the media the archived file is stored on | string | always
+archive_date | the date of the original archive (backup copy) | string | always
 
 ## Examples
 
@@ -74,7 +75,8 @@ AuthToken: 8a00sjerhterqerjlqkjlk443l4j56869h4f_)(fjdkasHHHHHkdal324
         "size": 0,
         "date": "03\/11\/2015 11:53:50 am",
         "id": 109,
-        "set_id": 18
+        "set_id": 18,
+        "archive_date": "03\/12\/2015 10:12:43 am"
     },
     {
         "media_serial": "1277b774-44e3-11e4-8c71-000",
@@ -82,7 +84,8 @@ AuthToken: 8a00sjerhterqerjlqkjlk443l4j56869h4f_)(fjdkasHHHHHkdal324
         "size": 0,
         "date": "12\/09\/2014 10:29:35 am",
         "id": 108,
-        "set_id": 18
+        "set_id": 18,
+        "archive_date": "02\/10\/2015 12:25:21 pm"
     }
     ],
     "timestamp": 1428964446

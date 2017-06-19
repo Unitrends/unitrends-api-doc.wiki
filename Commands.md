@@ -11,9 +11,9 @@ https://{applianceaddress}/api/commands
 
 ## Methods
 
-The following methods are supported for the /feedback resource:
+The following methods are supported for the /command resource:
 
-(GET)/commands (not in release 1)
+[(GET)/commands](get_commands)
 
 [(POST)/commands](post_commands)
 

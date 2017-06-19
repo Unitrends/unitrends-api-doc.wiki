@@ -27,8 +27,10 @@ Optional filters are as described in the overall reports API, [here](get_reports
 Index | Value | Type | Returned
 --- | --- | --- | ---
 date | formatted date | string | always
-data_reduction | data reduction ratio | float | always
+compressed | compression ratio | float | always
 dedup | deduplication ratio | float | always
+data_reduction | overall data reduction ratio, factoring in both | float | always
+ | deduplication and compression
 system_name | System Name | string | always
 
 
@@ -54,16 +56,19 @@ AuthToken: 8a00sjerhterqerjlqkjlk443l4j56869h4f_)(fjdkasHHHHHkdal324
     "data": [
         {
             "date": "10/03/2014",
+            "compressed": 2.1,
             "dedup": 3.2,
             "data_reduction", 3.71
         },
         {
             "date": "10/04/2014",
+            "compressed": 0.0,
             "dedup": 3.12,
             "data_reduction", 3.70
         },
         {
             "date": "10/05/2014",
+            "compressed": 1.8,
             "dedup": 3.11,
             "data_reduction", 3.62
         }

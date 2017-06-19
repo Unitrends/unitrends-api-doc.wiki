@@ -19,6 +19,11 @@ AuthToken: <authentication token returned from authenticate>
 
 At least one job id is required.  Multiple job ids must be separated by commas.  The system ID on which the jobs are to be cancelled is required.
 
+Name | Description | Type | Required
+--- | --- | --- | ---
+remote | redirect the job deletion request to the hot backup copy target | boolean | no
+
+
 ### Response
 
 HTTP OK (200), with result array code of 0.

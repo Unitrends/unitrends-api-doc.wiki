@@ -36,6 +36,8 @@ available | amount of space used in GB | float | always
 message | any message retarding the size used | string | always, may be empty
 clients | array of information about clients (physical or virtual with an agent) |  array | always, may be empty
 vms | array of information about vms | array | always, may be empty
+<apps> | array of information about each app type | array | if app instances are present
+ | e.g., Exchange, SQL, Oracle, NDMP Device, SharePoint, UCS Service Profile
 
 The client information is defined as follows:
 
@@ -44,7 +46,6 @@ Index | Value | Type | Returned
 name | protected asset name | string | always
 last_full | size of last full backup in GB | float | always
 num_fulls | the number of full backups | int | always
-apps | application information | array | always, may be empty
 
 Each application object returns:
 
@@ -55,16 +56,16 @@ last_full | size of last full backup in GB | float | always
 num_fulls | the number of full backups | int | always
 
 
-For the "exchange" app:
+For the "Exchange" app:
 
 * name is the database/storage group name.
 
-For the "sql" app:
+For the "SQL Server" app:
 
 * name is the database name, and another name is returned, _instance_name_.
 * instance_name is the name of the SQL instance
 
-For the "sharepoint" app:
+For the "SharePoint" app:
 
 * name is the Sharepoint instance name
 
@@ -72,7 +73,7 @@ For the "oracle" app:
 
 * name is the Oracle sid name
 
-For the "ucs" app:
+For the "UCS Service Profile" app:
 
 * name is the ucs name, e.g., "service profile"
 
@@ -81,12 +82,11 @@ The vm information is defined as follows:
 
 Index | Value | Type | Returned
 --- | --- | --- | ---
-hypervisor | type of hypervisor, e.g., VMware, Hyper-V | string | always
+hypervisor | type of hypervisor, e.g., VMware, Hyper-V, Xen | string | always
 host_name | name of hypervisor that hosts the vm | string | always
 name | protected asset name | string | always
 last_full | size of last full backup in GB | float | always
-num_fulls | the number of full backups | int | always
-- | _this will be -1 for VMware and Hyper-V in the first release_ |
+num_fulls | the number of full backups | int | if defined
 
 ### Example
 

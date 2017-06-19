@@ -19,7 +19,10 @@ AuthToken: <authentication token returned from authenticate>
 
 Name | Description | Type | Required
 --- | --- | --- | ---
-&isNAS= | If the client is a NAS (defaults to false, if true, app id must be 1, ignored otherwise) | Boolean | Optional 
+&isNAS=true | Set to true if the client is a NAS (defaults to false, if true, app id must be 1, ignored otherwise) | Boolean | Optional 
+&noBareMetal=true |Set to true if the strategies should not include Bare Metal backups, false otherwise | Boolean | Optional
+&onlyIncremental=true | Set to true if the only available strategy to return is incremental forever, false otherwise | Boolean | Optional
+ | for on_demand, returns only full and incremental if true |
 
 ## Response
 

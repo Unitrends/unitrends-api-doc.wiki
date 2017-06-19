@@ -1,4 +1,4 @@
-# (DELETE)/credentials/bind/instance/{instance-id}
+# (DELETE)/credentials/bind/instance
 
 ## Description
 
@@ -17,7 +17,7 @@ AuthToken: <authentication token returned from authenticate>
 
 ### Parameters
 
-None
+A string of comma separated instance ids whose bindings are to be deleted removed.
 
 ### Response
 
@@ -35,6 +35,12 @@ DELETE /api/credentials/bind/instance/14
 Host: <server host name>
 Accept: application/json
 AuthToken: 8a00sjerhterqerjlqkjlk443l4j56869h4f_)(fjdkasHHHHHkdal324
+```
+
+```
+{
+    "instance_ids":"51,85,22"
+}
 ```
 
 #### Sample Response

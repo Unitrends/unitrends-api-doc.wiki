@@ -22,8 +22,8 @@ Name | Description | Type | Required
 sid | On the URL, system ID for the system on which we want to start the restore | long | yes
 backup_id | backup id to be restored | long | yes
 client_id | restore client id | long | optional
-includes | one or more comma-separate strings to include  | string | yes, may be empty
-excludes | one or more comma-separated strings to exclude | string | yes, may be empty
+includes | files to be included  | array of strings | yes, may be empty
+excludes | files to be excluded | array of strings | yes, may be empty
 target | restore target object | array| optional
 - | if file-level, object with file-level specifics (1) |
 - | if exchange, object with exchange specifics (2) |
@@ -61,7 +61,7 @@ Name | Description | Type | Required
 --- | --- | --- | ---
 instance | sql instance name | string | yes
 database | sql database name | string | yes
-point_in_time | restore transactions to a point in time | boolean | optional
+point_in_time | restore transactions to a point in time | long | optional
 directory | target directory path for application | string | optional
 
 

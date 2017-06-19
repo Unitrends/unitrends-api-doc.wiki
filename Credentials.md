@@ -18,7 +18,11 @@ The following methods are supported for the /credentials resource.
 
 [(GET)/credentials/application](get_credentials_application)
 
-[(GET)/credentials](get_credentials)
+[(GET)/credentials](get_credentials)  
+
+[(GET)/credentials/full/{id}](get_credentials_full)
+
+[(GET)/credentials/vmware](get_credentials_vmware)
 
 [(POST)/credentials](post_credentials)
 
@@ -31,11 +35,11 @@ To associate or disassociate credentials with a particular instance, application
 
 [(PUT)/credentials/bind/instance/{id}](put_credentials_bind_instance)
 
-[(DELETE)/credentials/bind/instance/{id}](delete_credentials_bind_instance)
+[(DELETE)/credentials/bind/instance](delete_credentials_bind_instance)
 
 [(PUT)/credentials/bind/client/{id}](put_credentials_bind_client)
 
-[(DELETE)/credentials/bind/client/{id}](delete_credentials_bind_client)
+[(DELETE)/credentials/bind/client](delete_credentials_bind_client)
 
 [(PUT)/credentials/bind/psa/{id}](put_credentials_bind_psa)
 
@@ -44,3 +48,5 @@ To associate or disassociate credentials with a particular instance, application
 [(PUT)/credentials/bind/forum/{id}](put_credentials_bind_forum)
 
 [(DELETE)/credentials/bind/forum/{id}](delete_credentials_bind_forum)
+
+[(DELETE)/credentials/bind/target](delete_credentials_bind_target)

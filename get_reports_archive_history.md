@@ -80,6 +80,10 @@ os_type | what is the OS for which this backup was made | string | always, empty
 size | size of the backup in MB | long | always
 success | was this archive successful | boolean | always
 type | backup type in this archive | string | always
+label | media label | string | always, empty if none
+serials | serial number(s) of the device(s) | string | always, empty if none
+barcodes | barcode(s) of the device(s) | string | always, empty if none
+retention_days | number of days that the archive will be held | int | always
 
 
 ## Example

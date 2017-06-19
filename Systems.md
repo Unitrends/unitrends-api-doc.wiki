@@ -16,6 +16,8 @@ The following methods are supported for the /systems resource:
 
 [(GET)/systems](get_systems)
 
+[(GET)/systems/short](get_systems_short)
+
 [(GET)/systems/details](get_systems_details)
 
 [(POST)/systems](post_systems)

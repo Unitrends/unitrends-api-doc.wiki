@@ -22,6 +22,10 @@ The following methods are supported for the /inventory resource:
 
 [(GET)/inventory/{id}/status](get_inventory_status)
 
+[(GET)/inventory/rdr](get_rdr_inventory)
+
+[(GET)/inventory/nav-groups](get_inventory_groups)
+
 [(GET)/inventory/sync](get_inventory_sync)
 
 [(GET)/inventory/to-instance](get_inventory_to_instance)
@@ -31,6 +35,8 @@ The following methods are supported for the /inventory resource:
 [(PUT)/inventory](put_inventory)
 
 [(PUT)/inventory/{id}/disks](put_inventory_disks)
+
+[(PUT)/inventory/nav-groups](put_inventory_groups)
 
 ## Response
 

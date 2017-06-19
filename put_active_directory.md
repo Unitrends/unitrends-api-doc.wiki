@@ -33,7 +33,7 @@ The field names are those returned from [(GET)/active-directory](get_active_dire
 ### Sample Request
 
 ```
-PUT api/license/?sid=1
+PUT /api/active-directory/?sid=1
 Host: <server host name>
 Accept: application/json
 AuthToken: 8a00sjerhterqerjlqkjlk443l4j56869h4f_)(fjdkasHHHHHkdal324
@@ -50,6 +50,7 @@ data passed in:
 
 or to modify multiple fields:
 
+```
 [
         {
                 "field": "AD_AuthenticationEnabled",
@@ -69,6 +70,7 @@ or to modify multiple fields:
         }
 ]
 
+```
 
 ### Sample Response
 

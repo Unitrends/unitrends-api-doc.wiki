@@ -74,7 +74,7 @@ At least one job id is required.  Multiple job ids must be separated by commas.
 
 200 success
 
-#### Parameters
+### Parameters
 
 [Provide description of all return values here]
 

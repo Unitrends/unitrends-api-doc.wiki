@@ -1,4 +1,4 @@
-# (GET)/archive/related/id
+# (GET)/archive/related/{id}
 
 ## Description
 

@@ -1,4 +1,4 @@
-# (POST)/joborder/copy/{id}
+# (POST)/joborders/copy/{id}
 
 ## Description
 
@@ -9,7 +9,7 @@ Creates a copy of the joborder and prepends the name of the new one with "Copy o
 ### Syntax
 
 ```
-POST /api/joborder/copy/{id}/?sid={sid}
+POST /api/joborders/copy/{id}/?sid={sid}
 Host: <server host name>
 Accept: application/json
 AuthToken: <authentication token returned from authenticate>
@@ -32,7 +32,7 @@ One and only one joborder ID may be specified.
 #### Sample Request
 
 ```
-PUT /api/joborder/copy/14/?sid=2
+PUT /api/joborders/copy/14/?sid=2
 Host: <server host name>
 Accept: application/json
 AuthToken: 8a00sjerhterqerjlqkjlk443l4j56869h4f_)(fjdkasHHHHHkdal324

@@ -73,6 +73,7 @@ If there are no backups that have completed or are pending restores, empty array
 ```
 GET /api/virtual_clients/3/backup_history
 GET /api/virtual_clients/3/backup_history/?sid=2
+GET /api/virtual_clients/3.wir/backup_history/?sid=2
 Host: <server host name>
 Accept: application/json
 AuthToken: 8a00sjerhterqerjlqkjlk443l4j56869h4f_)(fjdkasHHHHHkdal324

@@ -2,7 +2,7 @@
 
 ## Description
 
-Get the active jobs, optionally by a specified job-type.  Valid job types are _archive, backup_, _replication_, _restore_, _ir_ (instant recovery), and _flr_ (file-level recovery).
+Get the active jobs, optionally by a specified job-type.  Valid job types are _archive, backup_, _replication_, _restore_, _ir_ (instant recovery), _flr_ (file-level recovery), and _dca_ (data copy access ,aka certification).
 
 For replication jobs, the data returned is built using the BPL APIs to get the replication queue, find active jobs, and correlate their operations using the API to get operations.  This is very similar to the web service used by the replication dashboard.
 
@@ -27,7 +27,7 @@ AuthToken: <authentication token returned from authenticate>
 
 ### Parameters
 
-Valid job types are:  backup, restore, replication, ir, flr, certification (ReliableDR) and backup-copy (archive and replication jbos).  If the job type is not specified, all active jobs are returned.
+Valid job types are:  backup, restore, replication, ir, flr, certification (ReliableDR) and backup-copy (archive and replication jobs).  If the job type is not specified, all active jobs are returned.
 
 
 ### Response
@@ -227,4 +227,72 @@ AuthToken: 8a00sjerhterqerjlqkjlk443l4j56869h4f_)(fjdkasHHHHHkdal324
               }
 }
 
+```
+
+#### Sample Certification Jobs Request
+
+```
+GET api/jobs/active/certification
+Host: <server host name>
+Accept: application/json
+AuthToken: 8a00sjerhterqerjlqkjlk443l4j56869h4f_)(fjdkasHHHHHkdal324
+```
+#### Sample Certification Jobs Response
+```
+{
+    "data": [
+        {
+            "cancellable": true,
+            "children": [
+                {
+                    "children": [],
+                    "description": "",
+                    "end_date": "10/26/2016 11:35:05 am",
+                    "name": "Get Job Data",
+                    "progress": 100,
+                    "result": "Successful",
+                    "start_date": "10/26/2016 11:35:04 am",
+                    "step_action": "GetJobData"
+                },
+                {
+                    "children": [
+                        {
+                            "children": [],
+                            "description": "",
+                            "end_date": null,
+                            "name": "Archie-UEB3",
+                            "progress": 0,
+                            "result": "Running",
+                            "start_date": "10/26/2016 11:35:05 am",
+                            "step_action": "VirtualMachine"
+                        }
+                    ],
+                    "description": "",
+                    "end_date": null,
+                    "name": "Instant Recovery",
+                    "progress": 0,
+                    "result": "Running",
+                    "start_date": "10/26/2016 11:35:05 am",
+                    "step_action": "StartIR"
+                }
+            ],
+            "comment": "",
+            "duration": "00:00:06",
+            "id": "6.dca",
+            "mode": "Test",
+            "name": "updateVMTest2",
+            "percent_complete": 16,
+            "process_id": "18758",
+            "resumable": false,
+            "start_date": "10/26/2016 11:35:04 am",
+            "status": "Active",
+            "step_action": "Job",
+            "suspendable": true,
+            "system_id": 1,
+            "system_name": "source",
+            "type": "certification"
+        }
+    ],
+    "timestamp": 1460042170
+}
 ```

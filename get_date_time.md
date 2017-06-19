@@ -34,6 +34,7 @@ hour | current hour | long | always
 minute | current minute | long | always
 second | current second | long | always
 tz | current timezone | string | always
+tzOffset | offset in seconds from GMT | int | always
 ntp | array of ntp settings | array | always (empty if not defined)
 
 The NTP array returned is:

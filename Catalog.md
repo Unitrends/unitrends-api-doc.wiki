@@ -24,3 +24,9 @@ The following APIs are supported for /backups/catalog views:
 [(GET)/catalog/?view=day](get_catalog_by_day)
 
 [(GET)/catalog/?view=instance](get_catalog_by_instance)
+
+[(GET)/catalog/backups/](get_catalog_backups)  
+
+[(GET)/catalog/backups/?view=day](get_catalog_backups_by_day)  
+
+[(GET)/catalog/backups/?view=instance](get_catalog_backups_by_instance)  

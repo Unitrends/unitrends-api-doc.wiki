@@ -15,5 +15,7 @@ The following methods are supported for the /assets resource:
 
 [(GET)/assets/](get_assets)
 
+[(GET)/assets/protected](get_assets_protected)
+
 
 ## Response

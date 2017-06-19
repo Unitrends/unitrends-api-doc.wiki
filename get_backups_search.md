@@ -1,4 +1,4 @@
-# (GET)/backup/search
+# (GET)/backups/search
 
 ## Description
 
@@ -48,6 +48,7 @@ name | file or subdirectory kname | string | always (unix volume name will be a 
 type | one of "volume", "directory", or "file" | string | always
 size | file size in KB | long | always
 date_string | formatted date of file's last modification | string | always
+backup_date | formatted date of the backup time | string | always
 
 
 ## Examples
@@ -63,6 +64,17 @@ AuthToken: 8a00sjerhterqerjlqkjlk443l4j56869h4f_)(fjdkasHHHHHkdal324
 
 ### Sample Response
 
+Response if search is still running on the appliance:
+
+```
+{
+ "results":"running",
+ "timestamp":1448043413
+}
+
+```
+
+Response if search is complete:
 
 ```
 {
@@ -74,7 +86,8 @@ AuthToken: 8a00sjerhterqerjlqkjlk443l4j56869h4f_)(fjdkasHHHHHkdal324
             "name": "nodepad.exe",
             "type": "file",
             "size": 3243,
-            "date_string":  "Sept 24, 2014  9:24 am"
+            "date_string":  "Sept 24, 2014  9:24 am",
+            "backup_date": "01\/05/2015 05:25:43 am"
         },
         {
             "id": "23_48",
@@ -83,7 +96,8 @@ AuthToken: 8a00sjerhterqerjlqkjlk443l4j56869h4f_)(fjdkasHHHHHkdal324
             "name": "nodepad.exe",
             "type": "file",
             "size": 3824,
-            "date_string":  "Sept 29, 2014  9:27 am"
+            "date_string":  "Sept 29, 2014  9:27 am",
+            "backup_date": "01\/10\/2015 10:55:32 am"
         }
     ]
 }

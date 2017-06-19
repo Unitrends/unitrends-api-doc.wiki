@@ -23,6 +23,8 @@ The following methods are supported for the /archive resource.
 
 [(GET)/archive/media/settings/{device}](get_archive_media_settings) -  _tape only, not supported in Release 1_
 
+[(GET)/archive/media/library/{device}](get_archive_media_library) -  _tape only, not supported in Release 1_
+
 [(PUT)/archive/media/settings/{device}](put_archive_media_settings) -  _tape only, not supported in Release 1_
 
 [(PUT)/archive/media/mount/{media}](put_archive_media_mount_unmount)

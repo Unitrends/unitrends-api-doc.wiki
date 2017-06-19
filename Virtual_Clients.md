@@ -20,6 +20,8 @@ The following methods are supported for the /virtual_clients resource.  The firs
 
 [(GET)/virtual_clients/targets](get_virtual_clients_targets)
 
+[(GET)/virtual_clients/snapshot_info](get_wir_vm_snapshot_info)
+
 [(GET)/virtual_clients/{id}/details](get_virtual_clients_id_details)
 
 [(GET)/virtual_clients/{id}/backup_history](get_virtual_clients_id_backup_history)

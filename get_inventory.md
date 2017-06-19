@@ -37,6 +37,8 @@ Filter | Description | Example
 /{id}/children | return only children of the defined node | GET /inventory/4/children
 &disks={disks} | return disks of VMs (1) or not (0) | GET /inventory/4/all?disks=1
 - | default is 0 (no disks) |
+?grandclient={1 or 0} | return only copied assets (replicated grandclients) (1) or return only directly attached assets | GET /inventory/?grandclient=1
+- | default is 0 (directly attached clients) |
 
 
 ### Response

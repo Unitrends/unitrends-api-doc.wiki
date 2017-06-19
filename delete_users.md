@@ -2,7 +2,7 @@
 
 ## Description
 
-Delete the users with the specified id.
+Delete the user with the specified id.
 
 ## Request
 
@@ -19,7 +19,7 @@ AuthToken: <authentication token returned from authenticate>
 
 Name | Description | Required
 --- | --- | ---
-id| The ID of the system we want to delete | Yes
+id| The ID of the user we want to delete | Yes
 
 ### Response
 
@@ -45,4 +45,4 @@ AuthToken: 8a00sjerhterqerjlqkjlk443l4j56869h4f_)(fjdkasHHHHHkdal324
 200 Success
 ```
 
-Failed system deletion will return HTTP Status 500 with a result object with an error message and KB link.
+Failed user deletion will return HTTP Status 500 with a result object with an error message and KB link.

@@ -2,7 +2,7 @@
 
 ## Description
 
-Updates the user with the specified id on the specified system.
+Updates the user with the specified id on the specified system.  Updating AD user role uses id 0.
 
 ## Request
 
@@ -28,6 +28,10 @@ customers | customer privilege map | array | optional, if not superuser (1)
 locations | location privilege map | array | optional, if not superuser (1)
 systems | system privilege map | array | optional, if not superuser (1)
 assets | protected assets privilege map | array | optional, if not superuser (1)
+user_role | user role map | array | only if role-based user 
+- | name | backup_operator, restore_operator, operator
+- | level | 2, 3, 4
+
 
 (1) not supported in Release 1.
 

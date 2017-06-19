@@ -103,14 +103,17 @@ Result Object:
 | [backup-copy](Backup-Copy) | /backup-copy| Get backup-copy info
 | [capabilities](Capabilities) | /capabilities | Get platform capabilities | - | - | -
 | [catalog](Catalog) | /catalog | Get catalog | - | - | -
+| [certification](Certification) | /certification | Get certification info | Create certification info | Update certification info | Delete certification info
 | [clients](Clients) | /clients | Get list of clients | Add client | Update client | Delete client
 | [commands](Commands) | /commands | - | Run a pre-defined command | - | -
 | [credentials](Credentials) | /credentials| Get credentials list | Add credentials | Update credentials | Delete credentials
 | [date-time](Date-Time) | /date-time | Get date/time and TZ info | - | Update date/time and TZ info | Delete ntp servers
+| [drtest](drtest) | /drtest | Get backup-copy(Hot) target type | Send DR test request to Unitrends CloudOps | - | -
 | [encryption](Encryption) | /encryption| Get encryption info | Save encryption keys | Update encryption state
 | [feedback](Feedback) | /feedback | - | Mail feedback to Unitrends | - | -
 | [forum](Forum) | /forum | Get forum info | Create forum info | Update forum info | Delete forum info
 | [hostname](Hostname) | /hostname | Get hostname | - | Update hostname | -
+| [hosts](Hosts) | /hosts | Get hosts | Add host | Update host | Delete host
 | [inventory](Inventory) | /inventory | Get inventory | - | Start inventory update | -
 | [joborders](Job-Orders) | /joborders | Get joborders | Create joborder | Update joborder | Delete joborder
 | [jobs](Jobs)| /jobs | Get job list | Create job | Update job | Cancel job
@@ -119,11 +122,16 @@ Result Object:
 | [logout](Logout) | /logout| - | Log off the system | - | -
 | [mail-config](Mail-Config) | /mail-config | Get mail server and recipients | - | Update mail info |  Delete mail info
 | [networks](Networks) | /networks | Get networks | - | Update network info | -
+| [optimize](Optimize) | /optimize | Get optimization settings | - | Update settings, move db | -
+| [ports](Ports) | /ports | Get port info | - | Modify port info | -
 | [preferences](Preferences) | /preferences | Get user preferences | Add preferences | Modify preferences | -
 | [replication](Replication) | /replication | Get replication info | Create replication configuration | Update replication configuration | Delete replication configuration
 | [reports](Reports) | /reports| Get report data | Create custom report | Update custom report | Delete custom report
 | [restore](Restore) | /restore | Get restore targets | Start a restore job | - | -
 | [retention](Retention) | /retention | Get retention policy | Create a retention policy | Update retention policy | Delete retention policy
+| [settings](Settings) | /settings| Get settings info | - | Update settings | -
+| [sla-policies](SLA-Policies) | /sla-policies | Get policies | Add policy | Update policy | Delete Policy
+| [snmpd](SNMPd) | /snmpd | Get SNMP daemon configuration | - | Modify SNMP daemon configuration | -
 | [storage](Storage) | /storage| Get storage list | Add storage | Update storage | Delete storage
 | [summary](Summary) | /summary | Get system summary | - | - | -
 | [systems](Systems) | /systems | Get list of systems | Add system | Update system | Delete system
@@ -131,4 +139,3 @@ Result Object:
 | [updates](Updates) | /updates | Get update info | - | Apply updates | -
 | [users](Users)| /users | Get list of users | Add user | Update user| Delete user
 | [virtual_clients](Virtual_Clients) | /virtual_clients | Get list of virtual clients | Add virtual client | Update virtual client | Delete virtual client
-

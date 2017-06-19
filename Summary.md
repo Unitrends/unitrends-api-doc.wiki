@@ -22,5 +22,9 @@ The following methods are supported for the /summary resource:
 
 [(GET)/summary/target-days](get_target_summary_days)
 
+[(GET)/summary/status](get_summary_status)
+
+[(PUT)/summary/counts](put_summary_counts)
+
 
 ## Response

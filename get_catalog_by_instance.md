@@ -40,6 +40,7 @@ system_name | Name of system on which this instance is associated | string | alw
 system_id | id of system to which this instance is associated | long | always
 app_name | name of application | string | always
 grandclient | client is a replicated or direct client | boolean | always
+vmware_template | whether its a VMware template; '1' if true, "" if false or not applicable | string | always
 backups | array of backup info | array | always
 
 The backup array consists of:
@@ -58,6 +59,8 @@ storage | the name of the storage on which the backup is located, e.g., "Interna
 hold | number of days remaining that the backup is on hold, e.g., "5 days remaining", "1 day remaining" | string | always, may be ""
 size | size of backup in MB, e.g., "22 MB" | string | always
 app_name | type of application that the backup resides on ('Physical Server' for agent based backups) | string | always
+vmware_template | whether the backup is of a VMware template | boolean | always
+certified | certification status of backup | long | always
 
 Disks and Volumes return an array of information as follows:
 
@@ -115,7 +118,8 @@ AuthToken: 8a00sjerhterqerjlqkjlk443l4j56869h4f_)(fjdkasHHHHHkdal324
             "instance_id": "310",
             "instance_name": "Mailbox Database 0777570638",
             "system_id": "1",
-            "system_name": "myUEB11"
+            "system_name": "myUEB11",
+            "vmware_template": ""
         },
         {
             "app_name": "file-level",
@@ -147,7 +151,8 @@ AuthToken: 8a00sjerhterqerjlqkjlk443l4j56869h4f_)(fjdkasHHHHHkdal324
             "instance_id": "",
             "instance_name": "aix",
             "system_id": "1",
-            "system_name": "myUEB11"
+            "system_name": "myUEB11",
+            "vmware_template": ""
         }
  
 }

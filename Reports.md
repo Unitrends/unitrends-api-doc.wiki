@@ -31,6 +31,16 @@ The following methods are supported for the /reports resource:
 
 [(GET)/reports/system/list](get_reports_system) or [(GET)/reports/system](get_reports_system)
 
+[(GET)/reports/recovery_assurance](get_recovery_assurance_reports) (From UEB-RS 9.2.0)
+
+[(GET)/reports/recovery_assurance/{id}](get_detailed_job_report) (From UEB-RS 9.2.0)
+
+[(GET)/reports/compliance](get_compliance_report) (From UEB-RS 9.2.0)
+
+[(GET)/reports/compliance/{id}](get_detailed_compliance_report) (From UEB-RS 9.2.0)
+
+[(GET)/reports/rdr_summary](get_reports_rdr_summary) (From UEB-RS 9.2.0)
+
 #### Report APIs for Running Reports
 
 [(GET)/reports/backup/history](get_reports_backup_history) or [(GET)/reports/backup_history](get_reports_backup_history)
@@ -41,11 +51,17 @@ The following methods are supported for the /reports resource:
 
 [(GET)/reports/backup/failure](get_reports_backup_failure) or [(GET)/reports/backup_failure](get_reports_backup_failure)
 
+[(GET)/reports/backup/policies](get_reports_backup_policies) (starting in Release 9.3)
+
 [(GET)/reports/replication/capacity](get_reports_replication_capacity) or [(GET)/reports/replication_capacity](get_reports_replication_capacity)
 
 [(GET)/reports/replication/footprint](get_reports_replication_footprint) or [(GET)/reports/replication_footprint](get_reports_replication_footprint)
 
 [(GET)/reports/replication/history](get_reports_replication_history) or [(GET)/reports/replication_history](get_reports_replication_history)
+
+[(GET)/reports/replication/source_history](get_reports_replication_source_history) or [(GET)/reports/replication_source_history](get_reports_replication_source_history)
+
+[(GET)/reports/replication/target_history](get_reports_replication_target_history) or [(GET)/reports/replication_target_history](get_reports_replication_target_history)
 
 [(GET)/reports/replication/activity](get_reports_replication_activity) or [(GET)/reports/replication_activity](get_reports_replication_activity)
 
@@ -108,4 +124,3 @@ The following methods are supported for the /reports resource:
 
 
 ## Response
-

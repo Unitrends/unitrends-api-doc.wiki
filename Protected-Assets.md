@@ -16,3 +16,5 @@ The following methods are supported for the /clients resource:
 
 [(GET)/protected-assets](get_protected_assets)
 
+[(GET)/assets/protected](get_assets_protected)
+

@@ -43,6 +43,7 @@ disabled | when set, automatic restores are disabled | boolean | always
 ```
 GET /api/virtual_clients/3/state
 GET /api/virtual_clients/3/state/?sid=1
+GET /api/virtual_clients/3.wir/state/?sid=1
 Host: <server host name>
 Accept: application/json
 AuthToken: 8a00sjerhterqerjlqkjlk443l4j56869h4f_)(fjdkasHHHHHkdal324

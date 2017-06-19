@@ -45,7 +45,7 @@ Virtual client information includes:
 
 Index | Value | Type | Returned
 --- | --- | --- | ---
-virtual_id | id of the virtual client | long | always
+virtual_id | id of the virtual client appended with '.wir' | srting | always
 vm_name | name of the virtual client | string | always
 processors | processors information | long | always
 memory | memory information | long | always
@@ -56,7 +56,7 @@ The information about VMware or Hyper-V instant recovery sessions includes:
 
 Index | Value | Type | Returned
 --- | --- | --- | ---
-virtual_id | virtual id for the session | long | if type=vm_ir or hv_ir
+virtual_id | virtual id for the session appended with '.vm_ir' or '.hv_ir | string | if type=vm_ir or hv_ir
 type | type of session, either "hv_ir", or "vm_ir" | string | always
 vm_name | name of VM | string | always
 server_name | name of host if vm_ir or client if hv_ir | string | always
@@ -77,6 +77,7 @@ ip_address | IP address of the created virtual client | string | if exists in ca
 
 ```
 GET /api/virtual_clients/3/details/?type=wir&sid=2
+GET /api/virtual_clients/3.wir/details/?type=wir&sid=2
 Host: <server host name>
 Accept: application/json
 AuthToken: 8a00sjerhterqerjlqkjlk443l4j56869h4f_)(fjdkasHHHHHkdal324
@@ -88,7 +89,7 @@ AuthToken: 8a00sjerhterqerjlqkjlk443l4j56869h4f_)(fjdkasHHHHHkdal324
 {
     "virtual_client": [
             {
-               "virtual_id": 11,
+               "virtual_id": "11.wir",
                "vm_name": "Unitrends_BoltVTA",
                "processors": 1,
                "memory": 4162,

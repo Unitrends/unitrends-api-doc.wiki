@@ -1,8 +1,8 @@
-# (GET)/networks
+# (GET)/networks/?sid={sid}
 
 ## Description
 
-Get the network information for the specified system.
+Returns information about each of the network adapters and network on the appliance.
 
 ## Request
 
@@ -15,98 +15,69 @@ Accept: application/json
 AuthToken: <authentication token returned from authenticate>
 ```
 
-### Parameters
+#### Parameters
 
-Optional filters include:
+#### Response
 
-Filter | Description | Example
----- | ---- | ----
-/{id}| return only the network specified by id | GET /api/networks/eth0
+The network properties returned are listed in the table below:
 
-## Response
 
-200 success
-
-### Parameters
-
-Index | Value | Type | Returned
+Parameter | Description | Type | Returned
 --- | --- | --- | ---
-id | network id | TBD (int?  string ?) | always
-name | network name | string | always
-ip | IP address | string | always
-netmask | IP address | string | always
-gateway | Gateway address | string | always
-mac_address | MAC address | string | always
-network_type | "static" or "DNS" | string | always
-"boot" | indicates if network is started on boot | boolean | always
-"link" | indicates if link is active | boolean | always
-"speed" | Link speed, e.g., "1Gb/sec", "10 GB/sec" | string | always
-"duplex" | "full" or "half" | string | always
-"dns1" | Primary DNS address or null if not defined | string | always
-"dns2" | Secondary DNS address or null if not defined | string | always
-"search" | DNS domain search address strings | comma separated strings | always
-"dns" | All DNS addresses | array of strings | always
+name | nic name, e.g., eth0 | string | always
+ip | network ip address | string | always
+netmask | network mask | string  | always
+gateway |ip address of gateway | string | always
+dns1 | first dns ip address | string | always, null if not set
+dns2 | second dns ip address | string | always, null if not set
+dns | dns address array | array of strings | always, empty if not set
+search | domain | comma separated strings | always, empty string if not set
+link | status of link | boolean | always
+mac | mac address of network | string | always
+duplex | duplex of link | string | always, null if not available
 
-## Examples
 
-### Sample Request
+        
+### Examples
+
+#### Sample Request
 
 ```
 GET /api/networks/?sid=1
 Host: <server host name>
 Accept: application/json
 AuthToken: 8a00sjerhterqerjlqkjlk443l4j56869h4f_)(fjdkasHHHHHkdal324
-```
 
-### Sample Response
-
-
-```
 
 {
     "networks": [
         {
+            "boot": true,
+            "dns": [
+                "192.168.100.1"
+            ],
+            "dns1": "192.168.100.1",
+            "dns2": null,
+            "duplex": null,
+            "gateway": "192.168.100.1",
             "id": "eth0",
+            "ip": "192.168.100.201",
+            "link": true,
+            "mac": "00:15:5D:68:9C:D0",
             "name": "eth0",
-            "dns": [
-                "192.168.20.168",
-                "192.168.20.100",
-                "192.168.20.19"
-            ],
-            "dns1": "192.168.20.168",
-            "dns2": "192.168.20.100",
-            "search": "unitrends.com, google.com",
-            "ip": "10.101.208.186",
             "netmask": "255.255.255.0",
-            "gateway": "10.101.208.1",
-            "mac_address": "00:50:56:A2:C2:35",
-            "network_type": "static",
-            "boot": true,
-            "link": true,
-            "speed": "1 Gb/s",
-            "duplex": "full"
-        },
-        {
-            "id": "eth1",
-            "name": "eth1",
-            "dns": [
-                "192.168.20.168",
-                "192.168.20.100"
-            ],
-            "dns1": "192.168.20.168",
-            "dns2": "192.168.20.100",
-            "search": "unitrends.com",
-            "ip": "10.101.208.187",
-            "netmask": "255.255.255.0",
-            "gateway": "10.101.208.1",
-            "mac_address": "00:50:56:A2:C3:40",
-            "network_type": "static",
-            "boot": true,
-            "link": true,
-            "speed": "10 Gb/s",
-            "duplex": "full"
-      }
-  ]
+            "search": "mydomain.com",
+            "speed": null
+        }
+    ],
+    "timestamp": 1457530652
 }
 
+
 ```
+
+### Sample Response
+
+HTTP Status: 200 (OK)
+
+Failure to get the network information will return HTTP Status 500 with a result object with an error message and KB link as defined [here](API-Document#result-format).

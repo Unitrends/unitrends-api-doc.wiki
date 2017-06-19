@@ -26,6 +26,7 @@ target | restore target object | array | optional
 - | if hyperv, object with hyperv specifics (2)
 address | IP address on which storage/datastore will be exposed (appliance IP) | string | always
 audit | true if audit mode or false if live mode | boolean | true
+poweron | true to power on VM after creation | boolean | optional; defaults to true
 
 **(1) The VMware target object has the following fields:**
 

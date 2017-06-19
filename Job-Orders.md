@@ -32,6 +32,12 @@ Restore joborders are not supported in Release 1.
 
 [(PUT)/joborders/run/{id}](put_joborder_run)
 
+[(PUT)/joborders/test/{id}](put_joborder_test) (certification only)
+
+[(PUT)/joborders/failover/{id}](put_joborder_failover) (certification only)
+
+[(PUT)/joborders/commit/{id}](put_joborder_commit) (certification only)
+
 [(POST)/joborders/copy/{id}](post_joborder_copy)
 
 [(DELETE)/joborders/{id}](delete_joborder)

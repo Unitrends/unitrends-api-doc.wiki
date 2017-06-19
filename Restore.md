@@ -24,6 +24,8 @@ The following methods are supported for the /restore resource:
 
 [(POST)/restore/full](post_restore_full)
 
+[(POST)/restore/multiple](post_restore_multiple) (2)
+
 [(POST)/restore/files](post_restore_files)
 
 [(POST)/restore/instant](post_restore_instant)
@@ -39,3 +41,4 @@ The following methods are supported for the /restore resource:
 [(PUT)/restore/shares/credentials](put_restore_shares_credentials) (1)
 
 (1) these APIs are not supported in release 1.
+(2) new in 9.1

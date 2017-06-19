@@ -2,7 +2,7 @@
 
 ## Description
 
-Modify a joborder by its id.  Joborders can be for backups, archiving, and replication.  We have one replication joborder for a system and it has no associated schedule.
+Modify a joborder by its id.  Joborders can be for backups, archiving, replication, and certification (RDR).  We have one replication joborder for a system and it has no associated schedule.
 
 ## Request
 
@@ -21,9 +21,9 @@ Index | Value | Type | Required
 --- | --- | --- | ---
 name | joborder name | string | optional
 instances | array of instance ids and names for this joborder | array | optional
-calendar | a description of the date/time and frequency of the backup(s) | array | optional
-storage | the storage used for the backups | string | optional
-verify | type of verification | string | optional
+calendar | a description of the date/time and frequency of the backup(s) | array | optional (empty array will transition a certification joborder to an on-demand certification joborder)
+storage | the storage used for the backups | string | optional (not included for certification joborders)
+verify | type of verification | string | optional (not included for certification joborders)
 - | none |
 - | inline |
 excl_list | List of filenames/patterns to exclude | array of strings | optional (empty array will remove existing list)
@@ -44,6 +44,11 @@ retention_days | do not overwrite this set for the specified number of days | lo
 include_new | include newly discovered assets in this job | boolean | optional (default: false)
 - | applies to application backup jobs only |
 - | supported for Exchange, SQL, Hyper-V, Oracle, and SharePoint backup jobs |
+recovery_network | the RDR recovery network for certification joborders | string | required for certification joborders, disallowed for other types of joborders
+test_network | the RDR recovery network for certification joborders | string | required for certification joborders, disallowed for other types of joborders
+certication_options | array of options for certication joborders | array | required for certification joborders, disallowed for other types of joborders
+- | power_on | boolean | optional
+- | boot | boolean | optional
 
 
 

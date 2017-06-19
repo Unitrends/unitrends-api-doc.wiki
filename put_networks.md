@@ -29,6 +29,9 @@ search | domain | comma separated strings | optional
 ip | network ip address | string | optional
 netmask | network mask | string  | optional
 gateway |ip address of gateway | string | optional
+auto_restore | used if you want the original settings to be restored after a specified time | boolean | optional
+countdown_time | time in seconds before settings will be restored | long | optional,
+- | - | - | required if auto_restore is true
 
 
         

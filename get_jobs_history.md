@@ -3,7 +3,6 @@
 ## Description
 
 Get the job history, over a specified date range, optionally by a specified job-type.
-In addition, the job types may be filtered as to the result type (success, warning, or failure).
 
 ## Request
 
@@ -18,19 +17,22 @@ AuthToken: <authentication token returned from authenticate>
 
 ### Parameters
 
-Valid job types are:  backup, restore, replication, ir, and flr.  If the job type is not specified, all jobs are included in the job history over the specified time period.
+Valid job types are:  backup, restore, replication, ir, flr, and certification.  If the job type is not specified, all jobs are included in the job history over the specified time period.
 
 Additional filters are:
 
 Filter name | Description | Example
 ----- | ---- | -----
-&result={result} | filter by job result, either success, warning, or failed | /jobs/history/backup/?result=failed
- | | /jobs/history/restore/?result=success
-&start_date={date} | return job history since date {date} | /jobs/history/backup/?result=failed&start_date="07/14/2014"
+&start_date={date} | return job history since date {date} | /jobs/history/backup/?start_date="07/14/2014"
 &end_date={date} | return job history through date {date} | /jobs/history/backup?end_date="08/27/2014"
 &include_on_demand=false | do not return On Demand jobs | /jobs/history/?include_on_demand=false
 &include_disabled=false | do not return jobs run from currently disabled schedules | /jobs/history/?include_disabled=false
 &format=csv | return job history in CSV format instead of JSON | /jobs/history/?format=csv
+&include_metadata=true | return metadata replication jobs | /jobs/history/?include_metadata=true
+&showFlat=true | return jobs in flattened arrays (no nesting) | /jobs/history/?showFlat=true
+&sort={order} | short jobs in either (asc)ending or (desc)ending order. Requires &showFlat=true. | /jobs/history/?showFlat=true&sort=asc
+ | | /jobs/history/?showFlat=true&sort=desc
+&limit={limit} | maximum number of jobs to return. Requires &showFlat=true and &sort={order] | /jobs/history/??showFlat=true&sort=desc&limit=250
 
 
 
@@ -47,7 +49,7 @@ Filter name | Description | Example
 #### Sample Request
 
 ```
-GET /api/jobs/history/?sid=7&start_date=12/11/14&result=failed
+GET /api/jobs/history/?sid=7&start_date=12/11/14
 Host: <server host name>
 Accept: application/json
 AuthToken: 8a00sjerhterqerjlqkjlk443l4j56869h4f_)(fjdkasHHHHHkdal324
@@ -164,4 +166,37 @@ AuthToken: 8a00sjerhterqerjlqkjlk443l4j56869h4f_)(fjdkasHHHHHkdal324
         }
 }
 
+```
+
+#### Sample Request
+
+```
+GET /api/jobs/history/certification
+Host: <server host name>
+Accept: application/json
+AuthToken: 8a00sjerhterqerjlqkjlk443l4j56869h4f_)(fjdkasHHHHHkdal324
+```
+
+#### Sample Response
+```
+{
+    "count": 1,
+    "data": [
+        {
+            "duration": "00:00:23",
+            "end_time": "07/30/2016 01:07:23 pm",
+            "id": 101,
+            "job_id": 1,
+            "name": "CertificationJob1",
+            "operation": "Test",
+            "sort_start_time": 1469898420,
+            "start_time": "07/30/2016 01:07:00 pm",
+            "status": "Failed",
+            "system_id": 1,
+            "type": "certification"
+        }
+    ],
+    "limited": true,
+    "timestamp": 1470425337
+}
 ```
