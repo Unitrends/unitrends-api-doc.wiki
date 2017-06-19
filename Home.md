@@ -1,5 +1,5 @@
 # Unitrends API Document
-## Revision 10/19/2015
+## Revision June 2017
 
 ## API Endpoint
 https://{applianceaddress}/
