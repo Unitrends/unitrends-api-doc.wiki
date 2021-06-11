@@ -20,7 +20,7 @@ AuthToken: <authentication token returned from authenticate>
 Index | Value | Type | Required
 --- | --- | --- | ---
 name | user name | string | optional
-superuser | is this a superuser? | boolean | optional
+superuser | _true_ or _false_ | boolean | optional
 password | the user's password | string | optional
 current_password | the user's current password | string | only if _password_ is present
 - | - | - | and _override_ is false
