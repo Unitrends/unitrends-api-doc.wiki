@@ -22,15 +22,17 @@ Index | Value | Type | Required
 name | user name | string | optional
 superuser | _true_ or _false_ | boolean | optional
 password | the user's password | string | optional
-current_password | the user's current password | string | only if _password_ is present
-- | - | - | and _override_ is false
+current_password | the user's current password | string | only if _password_ is present and _override_ is false
 customers | customer privilege map | array | optional, if not superuser (1)
 locations | location privilege map | array | optional, if not superuser (1)
 systems | system privilege map | array | optional, if not superuser (1)
 assets | protected assets privilege map | array | optional, if not superuser (1)
-user_role | user role map | array | only if role-based user 
-- | name | backup_operator, restore_operator, operator
-- | level | 2, 3, 4
+user_role | user role map | array | only if role-based user
+
+|Map|Index|Value(s)|
+|-|-|-|
+User Role | name | backup_operator, restore_operator, operator|
+User Role | level | 2, 3, 4
 
 
 (1) not supported in Release 1.
